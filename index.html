@@ -189,7 +189,6 @@ body{background:#f7f5f0!important}
   <nav class="fr-toc" aria-label="Contents">
     <p class="fr-toc-h">Contents</p>
     <ol>
-      <li><a href="#process"><span>00</span>Process</a></li>
       <li><a href="#tab-overview"><span>01</span>The season</a></li>
       <li><a href="#tab-draft"><span>02</span>The draft</a></li>
       <li><a href="#tab-performers"><span>03</span>The players</a></li>
@@ -198,18 +197,6 @@ body{background:#f7f5f0!important}
     </ol>
   </nav>
 
-
-  <section id="process" class="fr-process">
-    <h2 class="fr-chap"><span>00</span>Process</h2>
-    <p class="fr-sub">Everything here is reproducible. The code is in the repo, free to take.</p>
-    <ol class="fr-steps">
-      <li><b>Pull the league.</b> Draft, rosters, weekly matchups and every transaction from Sleeper's public API.</li>
-      <li><b>Set the expectation.</b> Draft-season projections from ESPN's Mike Clay guide (9/9/2026), scored with league settings and scaled to weeks 1–14. Sleeper ADP for draft cost.</li>
-      <li><b>Score the reality.</b> Actual PPR points weeks 1–14, finishing ranks by position, starters' points by how each player was acquired.</li>
-      <li><b>Compare.</b> Projected vs. actual for every player and team, ADP vs. finish, steals, reaches, waiver impact.</li>
-      <li><b>Publish.</b> One static page. Run <a href="https://github.com/rohanpalle/recap-ff-league/blob/main/recap.py">recap.py</a> on any Sleeper league to make your own.</li>
-    </ol>
-  </section>
 
   <div class="fr-tab" id="tab-overview">
     <h2 class="fr-chap"><span>01</span>The season</h2>
