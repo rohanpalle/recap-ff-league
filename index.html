@@ -187,8 +187,8 @@ body{background:#f7f5f0!important}
   window.dash.draw = function(name, fn){ if (fn === undefined) return run(name); return _draw(name, fn); };
   window.__siteStart = async function(){
     const names = ['players','teams','roster','journeymen'];
-    await Promise.all(names.map(n => fetch('data/' + n + '.json').then(r => r.json()).then(rows => { store[n] = rows; })));
-    const scripts = await fetch('page-scripts.json').then(r => r.json());
+    await Promise.all(names.map(n => fetch('data/' + n + '.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(rows => { store[n] = rows; })));
+    const scripts = await fetch('page-scripts.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json());
     scripts.forEach(src => { const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); });
     runAll();
     const mo = new MutationObserver(() => runAll()); document.querySelectorAll('.fr-tab').forEach(p => mo.observe(p, {attributes:true, attributeFilter:['hidden']}));
