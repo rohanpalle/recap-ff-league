@@ -167,6 +167,35 @@ body{background:#f7f5f0!important}
 .fr-toc a span,.fr-chap span{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#ff5a1f!important;box-shadow:none!important}
 .fr-card,#my-team,#standings,.fr-me{box-shadow:none!important;transform:none!important;border:1px solid #0a0a0a!important;border-radius:4px!important;background:#fff!important}
 .fr-kpis>div{box-shadow:none!important}
+/* responsive: laptop + mobile */
+html{-webkit-text-size-adjust:100%}
+#dash-root{max-width:1160px!important}
+.fr-wrap>*,.fr-tab>*,.fr-grid2>*,section,.fr-card{min-width:0;max-width:100%}
+.fr-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.fr-kpi-v{font-size:clamp(26px,2.8vw,38px)!important;white-space:nowrap}
+@media (min-width:900px){.fr-kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+.fr-t td,.fr-t th{padding:7px 10px}
+@media (max-width:640px){
+ #dash-root{padding:28px 14px 40px!important}
+ .fr-title{font-size:clamp(40px,13vw,60px)!important}
+ .fr-lede{font-size:15px}
+ .fr-tab,.fr-wrap{gap:36px!important}
+ .fr-chap{margin:36px 0 4px!important;font-size:34px!important}
+ .fr-toc a{padding:8px 0;font-size:22px}
+ .fr-card,#my-team,#standings{padding:16px 14px!important}
+ .fr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .fr-kpis>div{padding:10px 12px 6px!important}
+ .fr-kpi-v{font-size:28px!important}
+ .dash-select,select{max-width:100%;font-size:16px}
+ .fr-t{font-size:12.5px}
+ .fr-t td,.fr-t th{padding:7px 8px}
+ .fr-t th:first-child,.fr-t td:first-child{position:sticky;left:0;z-index:1;background:#fff}
+ .fr-t tr.me td:first-child{background:#f1ede3!important}
+ .fr-t th:first-child{z-index:2}
+ .fr-tw{margin:0 -14px;padding:0 14px}
+ [data-cap]::after{font-size:11px}
+ .fr-row{flex-wrap:wrap;gap:8px}
+}
 </style>
 <script src="d3.min.js"></script>
 <script>
