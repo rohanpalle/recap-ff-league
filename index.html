@@ -114,10 +114,9 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 .site-foot{border-top:0}
 
 /* gallery edition */
-:root{--color-bg:#f7f5f0}
-body{background:#f7f5f0!important}
+:root{--color-bg:#dff1ff}
 #dash-root{max-width:960px;padding-top:56px}
-.fr-title{transform:none;box-shadow:none;border:0;background:none;padding:0;border-radius:0;font-size:clamp(40px,7vw,76px)}
+.fr-title{transform:rotate(-1deg);font-size:clamp(40px,7vw,76px)}
 .fr-drop{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 14px;color:#0a0a0a}
 .fr-drop::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b1f;margin-right:8px;vertical-align:middle;animation:frpulse 1.6s infinite}
 @keyframes frpulse{50%{opacity:.25}}
@@ -133,7 +132,7 @@ body{background:#f7f5f0!important}
 .fr-chap span{font-size:15px;color:#ff5a1f;font-weight:700}
 .fr-tab{gap:56px}
 .fr-grid2{grid-template-columns:1fr!important;gap:56px}
-.fr-card,#my-team{transform:none;border-radius:6px;box-shadow:none;border:2px solid #0a0a0a}
+.fr-card,#my-team{transform:none;border-radius:22px;box-shadow:8px 8px 0 #0a0a0a;border:2px solid #0a0a0a}
 [data-cap]{position:relative;margin-bottom:34px}
 [data-cap]::after{content:attr(data-cap);position:absolute;left:0;right:0;top:100%;margin-top:10px;font-size:12px;color:#4a4a4a;font-style:italic;letter-spacing:.01em}
 .fr-steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
@@ -142,6 +141,16 @@ body{background:#f7f5f0!important}
 .fr-steps a{color:#0a0a0a}
 .fr-process{margin-top:8px}
 #team-switch{margin-top:18px}
+
+/* color back on */
+.fr-toc a:nth-child(1){}
+.fr-toc li:nth-child(1) a span{background:#ffd1e8}.fr-toc li:nth-child(2) a span{background:#c9f27b}.fr-toc li:nth-child(3) a span{background:#b8e3ff}.fr-toc li:nth-child(4) a span{background:#ffe066}.fr-toc li:nth-child(5) a span{background:#ffc29e}
+.fr-toc a span{color:#0a0a0a;border:2px solid #0a0a0a;border-radius:999px;padding:2px 8px;text-align:center}
+.fr-chap span{color:#0a0a0a;border:2px solid #0a0a0a;border-radius:999px;padding:2px 10px}
+#tab-overview .fr-chap span{background:#ffd1e8}#tab-draft .fr-chap span{background:#c9f27b}#tab-performers .fr-chap span{background:#b8e3ff}#tab-waivers .fr-chap span{background:#ffe066}#tab-rosters .fr-chap span{background:#ffc29e}
+#standings{background:#fff;border:2px solid #0a0a0a;border-radius:22px;box-shadow:8px 8px 0 #0a0a0a;padding:var(--cds-pad-lg)}
+#team-performers .fr-card:nth-child(4n+1){background:#ffd1e8}#team-performers .fr-card:nth-child(4n+2){background:#c9f27b}#team-performers .fr-card:nth-child(4n+3){background:#b8e3ff}#team-performers .fr-card:nth-child(4n+4){background:#ffc29e}
+#waivers{background:#fff3b0}#rosters{background:#e2d4ff}#rank-shift{background:#fff}
 </style>
 <script src="d3.min.js"></script>
 <script>
