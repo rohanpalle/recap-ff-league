@@ -112,6 +112,36 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 .fr-t tr.me td:first-child{border-radius:10px 0 0 10px}.fr-t tr.me td:last-child{border-radius:0 10px 10px 0}
 .dash-select{box-shadow:3px 3px 0 #0a0a0a;border-radius:999px}
 .site-foot{border-top:0}
+
+/* gallery edition */
+:root{--color-bg:#f7f5f0}
+body{background:#f7f5f0!important}
+#dash-root{max-width:960px;padding-top:56px}
+.fr-title{transform:none;box-shadow:none;border:0;background:none;padding:0;border-radius:0;font-size:clamp(40px,7vw,76px)}
+.fr-drop{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 14px;color:#0a0a0a}
+.fr-drop::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b1f;margin-right:8px;vertical-align:middle;animation:frpulse 1.6s infinite}
+@keyframes frpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.fr-drop::before{animation:none}}
+.fr-toc{margin:28px 0 8px;border-top:2px solid #0a0a0a;padding-top:14px}
+.fr-toc-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 8px}
+.fr-toc ol{list-style:none;margin:0;padding:0}
+.fr-toc li{border-bottom:1px solid #0a0a0a22}
+.fr-toc a{display:flex;gap:18px;align-items:baseline;padding:10px 0;color:#0a0a0a;text-decoration:none;font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:-.02em}
+.fr-toc a span{font-size:13px;font-weight:700;color:#ff5a1f;min-width:28px;font-variant-numeric:tabular-nums}
+.fr-toc a:hover{padding-left:8px;transition:padding .15s}
+.fr-chap{display:flex;gap:16px;align-items:baseline;font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.03em;margin:64px 0 8px;border-top:2px solid #0a0a0a;padding-top:18px}
+.fr-chap span{font-size:15px;color:#ff5a1f;font-weight:700}
+.fr-tab{gap:56px}
+.fr-grid2{grid-template-columns:1fr!important;gap:56px}
+.fr-card,#my-team{transform:none;border-radius:6px;box-shadow:none;border:2px solid #0a0a0a}
+[data-cap]{position:relative;margin-bottom:34px}
+[data-cap]::after{content:attr(data-cap);position:absolute;left:0;right:0;top:100%;margin-top:10px;font-size:12px;color:#4a4a4a;font-style:italic;letter-spacing:.01em}
+.fr-steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.fr-steps li{counter-increment:s;position:relative;padding-left:44px;font-size:16px;line-height:1.45}
+.fr-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font-weight:800;color:#ff5a1f}
+.fr-steps a{color:#0a0a0a}
+.fr-process{margin-top:8px}
+#team-switch{margin-top:18px}
 </style>
 <script src="d3.min.js"></script>
 <script>
@@ -146,6 +176,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 
 <div class="fr-wrap">
   <header id="top">
+    <p class="fr-drop">Drop 001 · Released December 16, 2026 · 12 teams · 180 picks · 14 weeks</p>
     <h1 class="fr-title">Flock 2026: projections vs. reality</h1>
     <p class="fr-lede" data-read lang="en"><b data-draw="me-name" data-source="teams" data-field="manager">—</b> was projected to finish <b data-draw="me-proj" data-source="teams" data-field="proj_rank">—</b> of 12 on draft day and finished the regular season <b data-draw="me-final" data-source="teams" data-field="final_rank">—</b> at <b data-draw="me-rec" data-source="teams" data-field="record">—</b>. 12-team PPR, regular season weeks 1–14.</p>
   </header>
@@ -155,16 +186,34 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
     <select class="dash-select" data-draw="focuspick" aria-label="Team to view" data-source="teams"></select>
   </div>
 
-  <nav class="fr-tabs" role="tablist" aria-label="Sections">
-    <button type="button" class="fr-tabbtn" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button type="button" class="fr-tabbtn" role="tab" data-tab="draft" aria-selected="false">Draft</button>
-    <button type="button" class="fr-tabbtn" role="tab" data-tab="performers" aria-selected="false">Performers</button>
-    <button type="button" class="fr-tabbtn" role="tab" data-tab="waivers" aria-selected="false">Waivers</button>
-    <button type="button" class="fr-tabbtn" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
+  <nav class="fr-toc" aria-label="Contents">
+    <p class="fr-toc-h">Contents</p>
+    <ol>
+      <li><a href="#process"><span>00</span>Process</a></li>
+      <li><a href="#tab-overview"><span>01</span>The season</a></li>
+      <li><a href="#tab-draft"><span>02</span>The draft</a></li>
+      <li><a href="#tab-performers"><span>03</span>The players</a></li>
+      <li><a href="#tab-waivers"><span>04</span>The waiver wire</a></li>
+      <li><a href="#tab-rosters"><span>05</span>The rosters</a></li>
+    </ol>
   </nav>
 
-  <div class="fr-tab" id="tab-overview" role="tabpanel">
-  <section id="my-team" class="fr-card fr-me" data-embeddable>
+
+  <section id="process" class="fr-process">
+    <h2 class="fr-chap"><span>00</span>Process</h2>
+    <p class="fr-sub">Everything here is reproducible. The code is in the repo, free to take.</p>
+    <ol class="fr-steps">
+      <li><b>Pull the league.</b> Draft, rosters, weekly matchups and every transaction from Sleeper's public API.</li>
+      <li><b>Set the expectation.</b> Draft-season projections from ESPN's Mike Clay guide (9/9/2026), scored with league settings and scaled to weeks 1–14. Sleeper ADP for draft cost.</li>
+      <li><b>Score the reality.</b> Actual PPR points weeks 1–14, finishing ranks by position, starters' points by how each player was acquired.</li>
+      <li><b>Compare.</b> Projected vs. actual for every player and team, ADP vs. finish, steals, reaches, waiver impact.</li>
+      <li><b>Publish.</b> One static page. Run <a href="https://github.com/rohanpalle/recap-ff-league/blob/main/recap.py">recap.py</a> on any Sleeper league to make your own.</li>
+    </ol>
+  </section>
+
+  <div class="fr-tab" id="tab-overview">
+    <h2 class="fr-chap"><span>01</span>The season</h2>
+  <section id="my-team" data-cap="Fig. 1 · Team summary, 2026. Projected vs. actual points, rank change, waiver impact." class="fr-card fr-me" data-embeddable>
     <h2 class="fr-h2">Team: <span data-draw="me-name" data-source="teams" data-field="manager">—</span></h2>
     <p class="fr-sub">Draft slot <span data-draw="me-slot" data-source="teams" data-field="draft_slot">—</span>. Projected points use ESPN's Mike Clay preseason projections and assume the best lineup from the team's 15 drafted players every week.</p>
     <div class="fr-kpis">
@@ -177,7 +226,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
     </div>
   </section>
 
-  <section id="standings">
+  <section id="standings" data-cap="Fig. 2 · Standings table. 12 teams, projected rank vs. final regular-season finish.">
     <h2 class="fr-h2">Projected vs. actual, every team</h2>
     <p class="fr-sub">Sorted by final regular-season standing (wins, then points for). Change is projected rank minus final rank, so positive means a team beat its projection.</p>
     <div class="fr-tw">
@@ -192,7 +241,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
     </div>
   </section>
 
-  <section id="rank-shift" class="fr-card" data-embeddable data-source="teams">
+  <section id="rank-shift" data-cap="Fig. 3 · Slope chart. Draft-day projected rank to final standing." class="fr-card" data-embeddable data-source="teams">
     <h2 class="fr-h2">Where each team was projected vs. where it finished</h2>
     <p class="fr-sub">Left: projected rank from draft-day projections. Right: final regular-season standing. Green lines climbed, red fell.</p>
     <div class="fr-chart" data-draw="slope"></div>
@@ -200,12 +249,13 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 
   </div>
 
-  <div class="fr-tab" id="tab-draft" role="tabpanel" hidden>
+  <div class="fr-tab" id="tab-draft">
+    <h2 class="fr-chap"><span>02</span>The draft</h2>
   <section id="draft-value">
     <h2 class="fr-h2">Draft steals, fallers and reaches</h2>
     <p class="fr-sub">Steals compare where a player was taken among his position in this draft with where he finished at that position. Fallers and reaches compare the pick with Sleeper's PPR ADP (12 picks = 1 round).</p>
     <div class="fr-grid2">
-      <div class="fr-card" id="steals" data-embeddable>
+      <div class="fr-card" id="steals" data-cap="Fig. 4 · Steals. Positional draft slot vs. positional finish, top 10." data-embeddable>
         <h3 class="fr-h2">Biggest steals</h3>
         <p class="fr-sub">Drafted as e.g. WR53, finished WR6: +47 spots.</p>
         <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
@@ -213,7 +263,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
           <tbody data-draw="steals"></tbody>
         </table></div>
       </div>
-      <div class="fr-card" id="fallers" data-embeddable>
+      <div class="fr-card" id="fallers" data-cap="Fig. 5 · Fallers. Picks taken after Sleeper ADP, top 10." data-embeddable>
         <h3 class="fr-h2">Fell past ADP</h3>
         <p class="fr-sub">Taken much later than ADP, and how they finished.</p>
         <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
@@ -221,7 +271,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
           <tbody data-draw="fallers"></tbody>
         </table></div>
       </div>
-      <div class="fr-card" id="reaches" data-embeddable>
+      <div class="fr-card" id="reaches" data-cap="Fig. 6 · Reaches. Picks taken before Sleeper ADP, top 10." data-embeddable>
         <h3 class="fr-h2">Biggest reaches</h3>
         <p class="fr-sub">Taken much earlier than ADP, and whether it paid off.</p>
         <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
@@ -234,7 +284,8 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 
   </div>
 
-  <div class="fr-tab" id="tab-performers" role="tabpanel" hidden>
+  <div class="fr-tab" id="tab-performers">
+    <h2 class="fr-chap"><span>03</span>The players</h2>
   <div class="fr-row" id="metric-switch">
     <label class="fr-sub" style="margin:0" for="fr-metric">Rank over- and underperformers by</label>
     <select class="dash-select" id="fr-metric" aria-label="Performance metric">
@@ -244,7 +295,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
   </div>
 
   <section id="performers" class="fr-grid2">
-    <div class="fr-card" id="over" data-embeddable>
+    <div class="fr-card" id="over" data-cap="Fig. 7 · Overperformers. League-wide, drafted players, top 10." data-embeddable>
       <h2 class="fr-h2">Biggest overperformers</h2>
       <p class="fr-sub">Drafted players, ranked by the metric chosen above. Pts diff is actual minus projected points. vs ADP is positional ADP rank minus positional finish, so +8 means a WR drafted as WR19 finished WR11. Journeymen are in their own section below.</p>
       <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
@@ -252,7 +303,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
         <tbody data-draw="over"></tbody>
       </table></div>
     </div>
-    <div class="fr-card" id="under" data-embeddable>
+    <div class="fr-card" id="under" data-cap="Fig. 8 · Underperformers. League-wide, drafted players, top 10." data-embeddable>
       <h2 class="fr-h2">Biggest underperformers</h2>
       <p class="fr-sub">Injuries and benchings count against the player.</p>
       <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
@@ -262,7 +313,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
     </div>
   </section>
 
-  <section id="team-performers">
+  <section id="team-performers" data-cap="Fig. 9 · By team. Every player drafted or added, ranked.">
     <h2 class="fr-h2">Over- and underperformers by team</h2>
     <p class="fr-sub">Shows the team picked at the top of the page.</p>
     <p class="fr-sub">Every player each team drafted or added, excluding the journeymen below, ranked from biggest overperformer to biggest underperformer by the metric chosen above. "(left)" marks a player no longer on the team.</p>
@@ -272,8 +323,9 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 
   </div>
 
-  <div class="fr-tab" id="tab-waivers" role="tabpanel" hidden>
-  <section id="waivers" class="fr-card" data-embeddable>
+  <div class="fr-tab" id="tab-waivers">
+    <h2 class="fr-chap"><span>04</span>The waiver wire</h2>
+  <section id="waivers" data-cap="Fig. 10 · Waiver wire. Starting-lineup points by acquisition, 12 teams." class="fr-card" data-embeddable>
     <h2 class="fr-h2">How waiver pickups shaped each team</h2>
     <p class="fr-sub">Points scored by players in the starting lineup, split by how the team got them. "Wins covered" counts wins where waiver starters scored more than the winning margin.</p>
     <div class="fr-legend">
@@ -290,7 +342,7 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
     </div>
   </section>
 
-  <section id="journeymen" class="fr-card" data-embeddable>
+  <section id="journeymen" data-cap="Fig. 11 · Journeymen. Players added or dropped 4+ times across 3+ teams." class="fr-card" data-embeddable>
     <h2 class="fr-h2">Waiver-wire journeymen</h2>
     <p class="fr-sub">Players added or dropped at least 4 times and rostered by 3 or more teams. They're kept out of the per-team and league-wide performer lists. "Started" is points scored in any team's starting lineup.</p>
     <div class="fr-tw">
@@ -303,8 +355,9 @@ body{background:radial-gradient(circle at 10% 0%,#ffe0f0 0,transparent 40%),radi
 
   </div>
 
-  <div class="fr-tab" id="tab-rosters" role="tabpanel" hidden>
-  <section id="rosters" class="fr-card" data-embeddable>
+  <div class="fr-tab" id="tab-rosters">
+    <h2 class="fr-chap"><span>05</span>The rosters</h2>
+  <section id="rosters" data-cap="Fig. 12 · Rosters. Draft day vs. today, with how each player arrived." class="fr-card" data-embeddable>
     <h2 class="fr-h2">Each team as drafted vs. as it stands now</h2>
     <div class="fr-row">
       <select class="dash-select" data-draw="teampick" aria-label="Team" data-source="teams"></select>
