@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flock 2026 season recap</title>
+<style>:root{--color-fg:#1a1a1a;--color-fg-muted:#5f5f5f;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e5e2da;--color-ok:#1f7a3a;--color-warn:#a26100;--color-bad:#b3261e;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12.5px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-gap-xl:28px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-muted:#b9b5ab;--cds-chart-axis:#c9c5bb;--cds-chart-grid:#ece9e2;--cds-text-secondary:#5f5f5f;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+--c0:#2a6fdb;--c1:#d9730d;--c2:#7c4dff}
+@media (prefers-color-scheme:dark){:root{--color-fg:#ececec;--color-fg-muted:#a3a3a3;--color-bg:#1c1c1b;--color-panel:#262624;--color-border-line:#3a3a37;--color-ok:#5cc27a;--color-bad:#ef6b62;--cds-chart-muted:#6d6a63;--cds-chart-axis:#55524c;--cds-text-secondary:#a3a3a3;--cds-surface-popover:#2c2c2a;--cds-border:#444}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+#dash-root{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+.dash-select{font:inherit;font-size:14px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px}
+.site-foot{margin-top:32px;font-size:12px;color:var(--color-fg-muted)}</style>
+<style>
+.fr-wrap{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.fr-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.fr-lede{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0}
+.fr-lede b{color:var(--color-fg)}
+.fr-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.fr-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md)}
+.fr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.fr-me{border-color:#d9a400;box-shadow:inset 4px 0 0 #d9a400}
+.fr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.fr-kpi-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fr-kpi-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;min-height:1.2em}
+.fr-kpi-n{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fr-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.fr-tw{overflow-x:auto}
+.fr-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.fr-t th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.fr-t td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.fr-t .n{text-align:right}
+.fr-t tr.me td{background:rgba(217,164,0,.14);font-weight:var(--cds-font-weight-medium)}
+.fr-up{color:var(--color-ok)}.fr-down{color:var(--color-bad)}
+.fr-chart{position:relative;min-height:320px}
+.fr-chart svg{display:block;width:100%}
+.fr-chart text{font-size:11px;fill:var(--cds-text-secondary)}
+.fr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;color:var(--color-fg);white-space:nowrap;z-index:5}
+.fr-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.fr-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.fr-row{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.fr-foot{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fr-foot summary{cursor:pointer}
+.fr-tabs{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;border-bottom:1px solid var(--color-border-line)}
+.fr-tabbtn{font:inherit;font-size:var(--cds-font-size-body);background:none;border:0;border-bottom:2px solid transparent;color:var(--color-fg-muted);padding:var(--cds-pad-sm) var(--cds-pad-md);cursor:pointer}
+.fr-tabbtn[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.fr-tab{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.fr-tab[hidden]{display:none}
+@media print{.fr-tabs{display:none}.fr-tab{break-before:page}}
+</style>
+<script src="d3.min.js"></script>
+<script>
+(function(){
+  const store = {}, draws = {}, onData = [];
+  const colors = ['var(--c0)','var(--c1)','var(--c2)'];
+  function run(name){ (draws[name]||[]).forEach(fn => document.querySelectorAll('[data-draw="'+name+'"]').forEach(el => { if (el.closest('[hidden]')) return; try { fn(el); } catch(e){ console.error(name, e); } })); }
+  function runAll(){ onData.forEach(f => { try { f(); } catch(e){ console.error(e); } }); Object.keys(draws).forEach(run); }
+  window.dash = {
+    colors,
+    data(id){ return id in store ? {status:'ok', data: store[id], meta: null} : {status:'loading', data: []}; },
+    draw(name, fn){ const f = typeof fn === 'function' ? fn : (el => { if (!el._m) el._m = fn.mount ? fn.mount(el) : null; fn.update && fn.update(el, el._m); }); if (fn === undefined) return run(name); (draws[name] = draws[name] || []).push(f); },
+    onData(fn){ onData.push(fn); fn(); },
+    setLink(id){ history.replaceState(null, '', '#' + id); },
+    params(){ return {}; }, setParams(){}, resetParams(){}, refresh(){}, calc(){}, loader(){}
+  };
+  const _draw = window.dash.draw;
+  window.dash.draw = function(name, fn){ if (fn === undefined) return run(name); return _draw(name, fn); };
+  window.__siteStart = async function(){
+    const names = ['players','teams','roster','journeymen'];
+    await Promise.all(names.map(n => fetch('data/' + n + '.json').then(r => r.json()).then(rows => { store[n] = rows; })));
+    const scripts = await fetch('page-scripts.json').then(r => r.json());
+    scripts.forEach(src => { const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); });
+    runAll();
+    const mo = new MutationObserver(() => runAll()); document.querySelectorAll('.fr-tab').forEach(p => mo.observe(p, {attributes:true, attributeFilter:['hidden']}));
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(runAll, 150); });
+  };
+})();
+</script>
+</head><body><div id="dash-root">
+
+
+<div class="fr-wrap">
+  <header id="top">
+    <h1 class="fr-title">Flock 2026: projections vs. reality</h1>
+    <p class="fr-lede" data-read lang="en"><b data-draw="me-name" data-source="teams" data-field="manager">—</b> was projected to finish <b data-draw="me-proj" data-source="teams" data-field="proj_rank">—</b> of 12 on draft day and finished the regular season <b data-draw="me-final" data-source="teams" data-field="final_rank">—</b> at <b data-draw="me-rec" data-source="teams" data-field="record">—</b>. 12-team PPR, regular season weeks 1–14.</p>
+  </header>
+
+  <div class="fr-row" id="team-switch">
+    <span class="fr-sub" style="margin:0">Viewing team</span>
+    <select class="dash-select" data-draw="focuspick" aria-label="Team to view" data-source="teams"></select>
+  </div>
+
+  <nav class="fr-tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="fr-tabbtn" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" class="fr-tabbtn" role="tab" data-tab="draft" aria-selected="false">Draft</button>
+    <button type="button" class="fr-tabbtn" role="tab" data-tab="performers" aria-selected="false">Performers</button>
+    <button type="button" class="fr-tabbtn" role="tab" data-tab="waivers" aria-selected="false">Waivers</button>
+    <button type="button" class="fr-tabbtn" role="tab" data-tab="rosters" aria-selected="false">Rosters</button>
+  </nav>
+
+  <div class="fr-tab" id="tab-overview" role="tabpanel">
+  <section id="my-team" class="fr-card fr-me" data-embeddable>
+    <h2 class="fr-h2">Team: <span data-draw="me-name" data-source="teams" data-field="manager">—</span></h2>
+    <p class="fr-sub">Draft slot <span data-draw="me-slot" data-source="teams" data-field="draft_slot">—</span>. Projected points use ESPN's Mike Clay preseason projections and assume the best lineup from the team's 15 drafted players every week.</p>
+    <div class="fr-kpis">
+      <div><div class="fr-kpi-l">Projected points</div><div class="fr-kpi-v" data-draw="k-proj" data-source="teams" data-field="proj_pf">—</div></div>
+      <div><div class="fr-kpi-l">Actual points</div><div class="fr-kpi-v" data-draw="k-pf" data-source="teams" data-field="pf">—</div></div>
+      <div><div class="fr-kpi-l">Difference</div><div class="fr-kpi-v" data-draw="k-diff" data-source="teams" data-field="pf_diff">—</div></div>
+      <div><div class="fr-kpi-l">Spots gained vs. projection</div><div class="fr-kpi-v" data-draw="k-rank" data-source="teams" data-field="rank_change">—</div></div>
+      <div><div class="fr-kpi-l">Waiver pickup points (started)</div><div class="fr-kpi-v" data-draw="k-wv" data-source="teams" data-field="waiver_pts">—</div></div>
+      <div><div class="fr-kpi-l">Wins waiver starters covered</div><div class="fr-kpi-v" data-draw="k-sw" data-source="teams" data-field="waiver_swung_wins">—</div></div>
+    </div>
+  </section>
+
+  <section id="standings">
+    <h2 class="fr-h2">Projected vs. actual, every team</h2>
+    <p class="fr-sub">Sorted by final regular-season standing (wins, then points for). Change is projected rank minus final rank, so positive means a team beat its projection.</p>
+    <div class="fr-tw">
+      <table class="fr-t" data-source="teams" data-row-key="manager">
+        <thead><tr>
+          <th data-field="final_rank">Final</th><th data-field="manager">Manager</th><th data-field="record">Record</th>
+          <th class="n" data-field="proj_pf">Proj pts</th><th class="n" data-field="pf">Actual pts</th><th class="n" data-field="pf_diff">Diff</th>
+          <th class="n" data-field="proj_rank">Proj rank</th><th class="n" data-field="rank_change">Change</th>
+        </tr></thead>
+        <tbody data-draw="standings"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="rank-shift" class="fr-card" data-embeddable data-source="teams">
+    <h2 class="fr-h2">Where each team was projected vs. where it finished</h2>
+    <p class="fr-sub">Left: projected rank from draft-day projections. Right: final regular-season standing. Green lines climbed, red fell.</p>
+    <div class="fr-chart" data-draw="slope"></div>
+  </section>
+
+  </div>
+
+  <div class="fr-tab" id="tab-draft" role="tabpanel" hidden>
+  <section id="draft-value">
+    <h2 class="fr-h2">Draft steals, fallers and reaches</h2>
+    <p class="fr-sub">Steals compare where a player was taken among his position in this draft with where he finished at that position. Fallers and reaches compare the pick with Sleeper's PPR ADP (12 picks = 1 round).</p>
+    <div class="fr-grid2">
+      <div class="fr-card" id="steals" data-embeddable>
+        <h3 class="fr-h2">Biggest steals</h3>
+        <p class="fr-sub">Drafted as e.g. WR53, finished WR6: +47 spots.</p>
+        <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
+          <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th data-field="pick">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th data-field="draft_pos">Drafted as</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="steal_gain">Gain</th></tr></thead>
+          <tbody data-draw="steals"></tbody>
+        </table></div>
+      </div>
+      <div class="fr-card" id="fallers" data-embeddable>
+        <h3 class="fr-h2">Fell past ADP</h3>
+        <p class="fr-sub">Taken much later than ADP, and how they finished.</p>
+        <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
+          <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="pick_vs_adp">Picks late</th><th class="n" data-field="diff">Pts diff</th></tr></thead>
+          <tbody data-draw="fallers"></tbody>
+        </table></div>
+      </div>
+      <div class="fr-card" id="reaches" data-embeddable>
+        <h3 class="fr-h2">Biggest reaches</h3>
+        <p class="fr-sub">Taken much earlier than ADP, and whether it paid off.</p>
+        <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
+          <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="pick_vs_adp">Picks early</th><th class="n" data-field="diff">Pts diff</th></tr></thead>
+          <tbody data-draw="reaches"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="fr-tab" id="tab-performers" role="tabpanel" hidden>
+  <div class="fr-row" id="metric-switch">
+    <label class="fr-sub" style="margin:0" for="fr-metric">Rank over- and underperformers by</label>
+    <select class="dash-select" id="fr-metric" aria-label="Performance metric">
+      <option value="diff">Points vs. projection</option>
+      <option value="adp_gain">Finish vs. ADP (positional spots)</option>
+    </select>
+  </div>
+
+  <section id="performers" class="fr-grid2">
+    <div class="fr-card" id="over" data-embeddable>
+      <h2 class="fr-h2">Biggest overperformers</h2>
+      <p class="fr-sub">Drafted players, ranked by the metric chosen above. Pts diff is actual minus projected points. vs ADP is positional ADP rank minus positional finish, so +8 means a WR drafted as WR19 finished WR11. Journeymen are in their own section below.</p>
+      <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
+        <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
+        <tbody data-draw="over"></tbody>
+      </table></div>
+    </div>
+    <div class="fr-card" id="under" data-embeddable>
+      <h2 class="fr-h2">Biggest underperformers</h2>
+      <p class="fr-sub">Injuries and benchings count against the player.</p>
+      <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
+        <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
+        <tbody data-draw="under"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="team-performers">
+    <h2 class="fr-h2">Over- and underperformers by team</h2>
+    <p class="fr-sub">Shows the team picked at the top of the page.</p>
+    <p class="fr-sub">Every player each team drafted or added, excluding the journeymen below, ranked from biggest overperformer to biggest underperformer by the metric chosen above. "(left)" marks a player no longer on the team.</p>
+    <label class="fr-sub" style="display:block"><input type="checkbox" id="fr-allcards"> Show every team</label>
+    <div class="fr-grid2" data-draw="teamperf" data-source="roster"></div>
+  </section>
+
+  </div>
+
+  <div class="fr-tab" id="tab-waivers" role="tabpanel" hidden>
+  <section id="waivers" class="fr-card" data-embeddable>
+    <h2 class="fr-h2">How waiver pickups shaped each team</h2>
+    <p class="fr-sub">Points scored by players in the starting lineup, split by how the team got them. "Wins covered" counts wins where waiver starters scored more than the winning margin.</p>
+    <div class="fr-legend">
+      <span><i class="fr-sw" data-draw="sw0"></i>Drafted</span>
+      <span><i class="fr-sw" data-draw="sw1"></i>Waiver / free agent</span>
+      <span><i class="fr-sw" data-draw="sw2"></i>Trade</span>
+    </div>
+    <div class="fr-chart" data-draw="waiverbars" data-source="teams"></div>
+    <div class="fr-tw" style="margin-top:var(--cds-gap-md)">
+      <table class="fr-t" data-source="teams" data-row-key="manager">
+        <thead><tr><th data-field="manager">Manager</th><th class="n" data-field="waiver_pts">Waiver pts</th><th class="n" data-field="waiver_share">% of points</th><th class="n" data-field="waiver_swung_wins">Wins covered</th><th class="n" data-field="wins">Wins</th><th class="n" data-field="drafted_kept">Picks kept</th><th data-field="top_waiver">Top pickups (pts as starter)</th></tr></thead>
+        <tbody data-draw="waivertable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="journeymen" class="fr-card" data-embeddable>
+    <h2 class="fr-h2">Waiver-wire journeymen</h2>
+    <p class="fr-sub">Players added or dropped at least 4 times and rostered by 3 or more teams. They're kept out of the per-team and league-wide performer lists. "Started" is points scored in any team's starting lineup.</p>
+    <div class="fr-tw">
+      <table class="fr-t" data-source="journeymen" data-row-key="player_id">
+        <thead><tr><th data-field="player">Player</th><th data-field="pos">Pos</th><th class="n" data-field="adds">Adds</th><th class="n" data-field="drops">Drops</th><th class="n" data-field="teams">Teams</th><th data-field="now">Now on</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="started_pts">Started</th><th data-field="path">Path</th></tr></thead>
+        <tbody data-draw="journeymen"></tbody>
+      </table>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="fr-tab" id="tab-rosters" role="tabpanel" hidden>
+  <section id="rosters" class="fr-card" data-embeddable>
+    <h2 class="fr-h2">Each team as drafted vs. as it stands now</h2>
+    <div class="fr-row">
+      <select class="dash-select" data-draw="teampick" aria-label="Team" data-source="teams"></select>
+      <span class="fr-sub" style="margin:0"><b data-draw="kept" data-source="teams" data-field="drafted_kept">—</b> of 15 draft picks are still on this roster.</span>
+    </div>
+    <p class="fr-sub">Current roster first (including IR), then draft picks that have left. "Started" is points the player scored in this team's starting lineup. Projected = ESPN's Mike Clay preseason projection (9/9/2026), scaled to weeks 1–14.</p>
+    <div class="fr-tw">
+      <table class="fr-t" data-source="roster" data-row-key="key">
+        <thead><tr><th data-field="player">Player</th><th data-field="pos">Pos</th><th data-field="how">Acquired</th><th data-field="status">Status</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th><th class="n" data-field="started_pts">Started</th></tr></thead>
+        <tbody data-draw="rostertable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  </div>
+
+  <details class="fr-foot" id="method">
+    <summary>How these numbers were made</summary>
+    <p>All data comes from Sleeper's public API for league "flock" (draft 1321606434911195136). Sleeper overwrites its preseason season projections during the year, so preseason projections come from a draft-season dataset: Mike Clay's ESPN 2026 NFL Projection Guide, last updated 9/9/2026. Each player's projected stat line is scored with this league's settings, then scaled from 17 games to the games his NFL team played in weeks 1–14. Kickers use projected field goals at 3.6 points each (no distance split is published) plus extra points, minus misses. Clay publishes no defense fantasy points, so defenses use Sleeper's Week 1 per-game projection times games. Actual points are Sleeper's PPR totals for weeks 1–14, whether or not the player was started. Team projected points are the best possible weekly lineup (QB, 2 RB, 2 WR, TE, FLEX, K, DEF) built from that team's 15 draft picks at those per-game rates, skipping bye weeks. Projected rank orders teams by that total. A journeyman is a player added or dropped at least 4 times in total who was rostered by 3 or more teams (draft team included). Preseason ADP is Sleeper's PPR average draft position from draft season, shown by position and (#) overall; "–" means no ADP (mostly kickers and defenses). Steals rank drafted players by their positional draft slot in this league minus their positional finish. Fallers and reaches use ADP minus the actual pick. vs ADP compares the player's positional ADP rank with his positional finish (positive = beat his draft cost). Finish is where the player ranked on actual weeks 1–14 PPR points, by position and (#) overall across all positions. Waiver points are starters' points from players added by waiver or free agency, counted only in weeks they were on that team. A "win covered" is a win where those waiver starters scored more than the margin of victory; it is an upper bound, since a bench player would have scored something.</p>
+  </details>
+</div>
+
+
+<p class="site-foot">Data: Sleeper public API (league, rosters, transactions, ADP, actual points) and ESPN Mike Clay 2026 projection guide (preseason projections). Built with recap.py.</p>
+</div>
+<script>window.__siteStart();</script>
+</body></html>
