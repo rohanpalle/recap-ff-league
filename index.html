@@ -167,6 +167,22 @@ body{background:#f7f5f0!important}
 .fr-toc a span,.fr-chap span{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#ff5a1f!important;box-shadow:none!important}
 .fr-card,#my-team,#standings,.fr-me{box-shadow:none!important;transform:none!important;border:1px solid #0a0a0a!important;border-radius:4px!important;background:#fff!important}
 .fr-kpis>div{box-shadow:none!important}
+/* connect a league */
+.fr-connect{border:1px solid #0a0a0a;border-radius:4px;background:#fff;padding:14px var(--cds-pad-lg)}
+.fr-connect form,.fr-connect-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
+.fr-connect label{font-weight:700;font-size:14px}
+.fr-connect input{font:inherit;font-size:16px;flex:1 1 220px;min-width:0;border:1px solid #0a0a0a;border-radius:4px;padding:8px 10px;background:#fff;color:#0a0a0a}
+.fr-connect select{flex:1 1 220px;min-width:0}
+.fr-btn{font:inherit;font-size:14px;font-weight:700;border:1px solid #0a0a0a;border-radius:4px;background:#0a0a0a;color:#fff;padding:9px 16px;cursor:pointer}
+.fr-btn:disabled{opacity:.5;cursor:default}
+.fr-link{font:inherit;font-size:13px;background:none;border:0;padding:6px 0;color:#0a0a0a;text-decoration:underline;cursor:pointer}
+.fr-connect a{color:#0a0a0a}
+.fr-connect p{margin:8px 0 0;font-size:13px;color:#4a4a4a}
+.fr-connect p:empty{display:none}
+.fr-connect .bad{color:#b3261e}
+.fr-connect :focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}
+.fr-title{overflow-wrap:anywhere}
+.no-recap .fr-lede,.no-recap .fr-drop,.no-recap #team-switch,.no-recap .fr-toc,.no-recap .fr-tab,.no-recap #method,.no-recap .site-foot{display:none}
 /* responsive: laptop + mobile */
 html{-webkit-text-size-adjust:100%}
 #dash-root{max-width:1160px!important}
@@ -198,6 +214,8 @@ html{-webkit-text-size-adjust:100%}
 }
 </style>
 <script src="d3.min.js"></script>
+<script src="recap.js"></script>
+<script src="connect.js"></script>
 <script>
 (function(){
   const store = {}, draws = {}, onData = [];
@@ -216,7 +234,9 @@ html{-webkit-text-size-adjust:100%}
   window.dash.draw = function(name, fn){ if (fn === undefined) return run(name); return _draw(name, fn); };
   window.__siteStart = async function(){
     const names = ['players','teams','roster','journeymen'];
-    await Promise.all(names.map(n => fetch('data/' + n + '.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(rows => { store[n] = rows; })));
+    const live = await LeagueConnect.start(); // null: show the flock files in data/
+    if (live) names.forEach(n => { store[n] = live[n]; });
+    else await Promise.all(names.map(n => fetch('data/' + n + '.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(rows => { store[n] = rows; })));
     const scripts = await fetch('page-scripts.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.json());
     scripts.forEach(src => { const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s); });
     runAll();
@@ -230,10 +250,12 @@ html{-webkit-text-size-adjust:100%}
 
 <div class="fr-wrap">
   <header id="top">
-    <p class="fr-drop">001 · 12 teams · 180 picks · 14 weeks</p>
-    <h1 class="fr-title">flock ff: 2026</h1>
-    <p class="fr-lede" data-read lang="en"><b data-draw="me-name" data-source="teams" data-field="manager">—</b> was projected to finish <b data-draw="me-proj" data-source="teams" data-field="proj_rank">—</b> of 12 on draft day and finished the regular season <b data-draw="me-final" data-source="teams" data-field="final_rank">—</b> at <b data-draw="me-rec" data-source="teams" data-field="record">—</b>. 12-team PPR, regular season weeks 1–14.</p>
+    <p class="fr-drop" data-lg="drop">001 · 12 teams · 180 picks · 14 weeks</p>
+    <h1 class="fr-title" data-lg="title">flock ff: 2026</h1>
+    <p class="fr-lede" data-read lang="en"><b data-draw="me-name" data-source="teams" data-field="manager">—</b> was projected to finish <b data-draw="me-proj" data-source="teams" data-field="proj_rank">—</b> of <span data-lg="teams">12</span> <span data-lg="verb">on draft day and finished the regular season</span> <b data-draw="me-final" data-source="teams" data-field="final_rank">—</b> at <b data-draw="me-rec" data-source="teams" data-field="record">—</b>. <span data-lg="format">12-team PPR, regular season weeks 1–14.</span></p>
   </header>
+
+  <section class="fr-connect" id="connect" aria-label="Your Sleeper league"></section>
 
   <div class="fr-row" id="team-switch">
     <span class="fr-sub" style="margin:0">Viewing team</span>
@@ -256,7 +278,7 @@ html{-webkit-text-size-adjust:100%}
     <h2 class="fr-chap"><span>01</span>the season</h2>
   <section id="my-team" data-cap="Fig. 1 · Team summary, 2026. Projected vs. actual points, rank change, waiver impact." class="fr-card fr-me" data-embeddable>
     <h2 class="fr-h2">Team: <span data-draw="me-name" data-source="teams" data-field="manager">—</span></h2>
-    <p class="fr-sub">Draft slot <span data-draw="me-slot" data-source="teams" data-field="draft_slot">—</span>. Projected points use ESPN's Mike Clay preseason projections and assume the best lineup from the team's 15 drafted players every week.</p>
+    <p class="fr-sub">Draft slot <span data-draw="me-slot" data-source="teams" data-field="draft_slot">—</span>. <span data-lg="projection">Projected points use ESPN's Mike Clay preseason projections and assume the best lineup from the team's 15 drafted players every week.</span></p>
     <div class="fr-kpis">
       <div><div class="fr-kpi-l">Projected points</div><div class="fr-kpi-v" data-draw="k-proj" data-source="teams" data-field="proj_pf">—</div></div>
       <div><div class="fr-kpi-l">Actual points</div><div class="fr-kpi-v" data-draw="k-pf" data-source="teams" data-field="pf">—</div></div>
@@ -267,7 +289,7 @@ html{-webkit-text-size-adjust:100%}
     </div>
   </section>
 
-  <section id="standings" data-cap="Fig. 2 · Standings table. 12 teams, projected rank vs. final regular-season finish.">
+  <section id="standings" data-lg-cap="fig2" data-cap="Fig. 2 · Standings table. 12 teams, projected rank vs. final regular-season finish.">
     <h2 class="fr-h2">Projected vs. actual, every team</h2>
     <p class="fr-sub">Sorted by final regular-season standing (wins, then points for). Change is projected rank minus final rank, so positive means a team beat its projection.</p>
     <div class="fr-tw">
@@ -282,9 +304,9 @@ html{-webkit-text-size-adjust:100%}
     </div>
   </section>
 
-  <section id="rank-shift" data-cap="Fig. 3 · Slope chart. Draft-day projected rank to final standing." class="fr-card" data-embeddable data-source="teams">
+  <section id="rank-shift" data-lg-cap="fig3" data-cap="Fig. 3 · Slope chart. Draft-day projected rank to final standing." class="fr-card" data-embeddable data-source="teams">
     <h2 class="fr-h2">Where each team was projected vs. where it finished</h2>
-    <p class="fr-sub">Left: projected rank from draft-day projections. Right: final regular-season standing. Green lines climbed, red fell.</p>
+    <p class="fr-sub" data-lg="slope">Left: projected rank from draft-day projections. Right: final regular-season standing. Green lines climbed, red fell.</p>
     <div class="fr-chart" data-draw="slope"></div>
   </section>
 
@@ -294,7 +316,7 @@ html{-webkit-text-size-adjust:100%}
     <h2 class="fr-chap"><span>02</span>the draft</h2>
   <section id="draft-value">
     <h2 class="fr-h2">Draft steals, fallers and reaches</h2>
-    <p class="fr-sub">Steals compare where a player was taken among his position in this draft with where he finished at that position. Fallers and reaches compare the pick with Sleeper's PPR ADP (12 picks = 1 round).</p>
+    <p class="fr-sub" data-lg="draft">Steals compare where a player was taken among his position in this draft with where he finished at that position. Fallers and reaches compare the pick with Sleeper's PPR ADP (12 picks = 1 round).</p>
     <div class="fr-grid2">
       <div class="fr-card" id="steals" data-cap="Fig. 4 · Steals. Positional draft slot vs. positional finish, top 10." data-embeddable>
         <h3 class="fr-h2">Biggest steals</h3>
@@ -340,7 +362,7 @@ html{-webkit-text-size-adjust:100%}
       <h2 class="fr-h2">Biggest overperformers</h2>
       <p class="fr-sub">Drafted players, ranked by the metric chosen above. Pts diff is actual minus projected points. vs ADP is positional ADP rank minus positional finish, so +8 means a WR drafted as WR19 finished WR11. Journeymen are in their own section below.</p>
       <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
-        <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
+        <thead><tr><th data-field="player">Player</th><th data-field="manager" data-lg="by">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
         <tbody data-draw="over"></tbody>
       </table></div>
     </div>
@@ -348,7 +370,7 @@ html{-webkit-text-size-adjust:100%}
       <h2 class="fr-h2">Biggest underperformers</h2>
       <p class="fr-sub">Injuries and benchings count against the player.</p>
       <div class="fr-tw"><table class="fr-t" data-source="players" data-row-key="player_id">
-        <thead><tr><th data-field="player">Player</th><th data-field="manager">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
+        <thead><tr><th data-field="player">Player</th><th data-field="manager" data-lg="by">Drafted by</th><th class="n" data-field="overall">Pick</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th></tr></thead>
         <tbody data-draw="under"></tbody>
       </table></div>
     </div>
@@ -366,11 +388,11 @@ html{-webkit-text-size-adjust:100%}
 
   <div class="fr-tab" id="tab-waivers">
     <h2 class="fr-chap"><span>04</span>the waiver wire</h2>
-  <section id="waivers" data-cap="Fig. 10 · Waiver wire. Starting-lineup points by acquisition, 12 teams." class="fr-card" data-embeddable>
+  <section id="waivers" data-lg-cap="fig10" data-cap="Fig. 10 · Waiver wire. Starting-lineup points by acquisition, 12 teams." class="fr-card" data-embeddable>
     <h2 class="fr-h2">How waiver pickups shaped each team</h2>
     <p class="fr-sub">Points scored by players in the starting lineup, split by how the team got them. "Wins covered" counts wins where waiver starters scored more than the winning margin.</p>
     <div class="fr-legend">
-      <span><i class="fr-sw" data-draw="sw0"></i>Drafted</span>
+      <span><i class="fr-sw" data-draw="sw0"></i><span data-lg="drafted">Drafted</span></span>
       <span><i class="fr-sw" data-draw="sw1"></i>Waiver / free agent</span>
       <span><i class="fr-sw" data-draw="sw2"></i>Trade</span>
     </div>
@@ -398,13 +420,13 @@ html{-webkit-text-size-adjust:100%}
 
   <div class="fr-tab" id="tab-rosters">
     <h2 class="fr-chap"><span>05</span>the rosters</h2>
-  <section id="rosters" data-cap="Fig. 12 · Rosters. Draft day vs. today, with how each player arrived." class="fr-card" data-embeddable>
-    <h2 class="fr-h2">Each team as drafted vs. as it stands now</h2>
+  <section id="rosters" data-lg-cap="fig12" data-cap="Fig. 12 · Rosters. Draft day vs. today, with how each player arrived." class="fr-card" data-embeddable>
+    <h2 class="fr-h2" data-lg="rosterhead">Each team as drafted vs. as it stands now</h2>
     <div class="fr-row">
       <select class="dash-select" data-draw="teampick" aria-label="Team" data-source="teams"></select>
-      <span class="fr-sub" style="margin:0"><b data-draw="kept" data-source="teams" data-field="drafted_kept">—</b> of 15 draft picks are still on this roster.</span>
+      <span class="fr-sub" style="margin:0"><b data-draw="kept" data-source="teams" data-field="drafted_kept">—</b> of <span data-draw="kept-of">15</span> <span data-lg="keptof">draft picks</span> are still on this roster.</span>
     </div>
-    <p class="fr-sub">Current roster first (including IR), then draft picks that have left. "Started" is points the player scored in this team's starting lineup. Projected = ESPN's Mike Clay preseason projection (9/9/2026), scaled to weeks 1–14.</p>
+    <p class="fr-sub" data-lg="rosters">Current roster first (including IR), then draft picks that have left. "Started" is points the player scored in this team's starting lineup. Projected = ESPN's Mike Clay preseason projection (9/9/2026), scaled to weeks 1–14.</p>
     <div class="fr-tw">
       <table class="fr-t" data-source="roster" data-row-key="key">
         <thead><tr><th data-field="player">Player</th><th data-field="pos">Pos</th><th data-field="how">Acquired</th><th data-field="status">Status</th><th class="n" data-field="adp">Preseason ADP</th><th class="n" data-field="pos_finish">Finish</th><th class="n" data-field="proj">Proj</th><th class="n" data-field="actual">Actual</th><th class="n" data-field="diff">Pts diff</th><th class="n" data-field="adp_gain">vs ADP</th><th class="n" data-field="started_pts">Started</th></tr></thead>
@@ -417,12 +439,12 @@ html{-webkit-text-size-adjust:100%}
 
   <details class="fr-foot" id="method">
     <summary>How these numbers were made</summary>
-    <p>All data comes from Sleeper's public API for league "flock" (draft 1321606434911195136). Sleeper overwrites its preseason season projections during the year, so preseason projections come from a draft-season dataset: Mike Clay's ESPN 2026 NFL Projection Guide, last updated 9/9/2026. Each player's projected stat line is scored with this league's settings, then scaled from 17 games to the games his NFL team played in weeks 1–14. Kickers use projected field goals at 3.6 points each (no distance split is published) plus extra points, minus misses. Clay publishes no defense fantasy points, so defenses use Sleeper's Week 1 per-game projection times games. Actual points are Sleeper's PPR totals for weeks 1–14, whether or not the player was started. Team projected points are the best possible weekly lineup (QB, 2 RB, 2 WR, TE, FLEX, K, DEF) built from that team's 15 draft picks at those per-game rates, skipping bye weeks. Projected rank orders teams by that total. A journeyman is a player added or dropped at least 4 times in total who was rostered by 3 or more teams (draft team included). Preseason ADP is Sleeper's PPR average draft position from draft season, shown by position and (#) overall; "–" means no ADP (mostly kickers and defenses). Steals rank drafted players by their positional draft slot in this league minus their positional finish. Fallers and reaches use ADP minus the actual pick. vs ADP compares the player's positional ADP rank with his positional finish (positive = beat his draft cost). Finish is where the player ranked on actual weeks 1–14 PPR points, by position and (#) overall across all positions. Waiver points are starters' points from players added by waiver or free agency, counted only in weeks they were on that team. A "win covered" is a win where those waiver starters scored more than the margin of victory; it is an upper bound, since a bench player would have scored something.</p>
+    <p data-lg="method">All data comes from Sleeper's public API for league "flock" (draft 1321606434911195136). Sleeper overwrites its preseason season projections during the year, so preseason projections come from a draft-season dataset: Mike Clay's ESPN 2026 NFL Projection Guide, last updated 9/9/2026. Each player's projected stat line is scored with this league's settings, then scaled from 17 games to the games his NFL team played in weeks 1–14. Kickers use projected field goals at 3.6 points each (no distance split is published) plus extra points, minus misses. Clay publishes no defense fantasy points, so defenses use Sleeper's Week 1 per-game projection times games. Actual points are Sleeper's PPR totals for weeks 1–14, whether or not the player was started. Team projected points are the best possible weekly lineup (QB, 2 RB, 2 WR, TE, FLEX, K, DEF) built from that team's 15 draft picks at those per-game rates, skipping bye weeks. Projected rank orders teams by that total. A journeyman is a player added or dropped at least 4 times in total who was rostered by 3 or more teams (draft team included). Preseason ADP is Sleeper's PPR average draft position from draft season, shown by position and (#) overall; "–" means no ADP (mostly kickers and defenses). Steals rank drafted players by their positional draft slot in this league minus their positional finish. Fallers and reaches use ADP minus the actual pick. vs ADP compares the player's positional ADP rank with his positional finish (positive = beat his draft cost). Finish is where the player ranked on actual weeks 1–14 PPR points, by position and (#) overall across all positions. Waiver points are starters' points from players added by waiver or free agency, counted only in weeks they were on that team. A "win covered" is a win where those waiver starters scored more than the margin of victory; it is an upper bound, since a bench player would have scored something.</p>
   </details>
 </div>
 
 
-<p class="site-foot">Data: Sleeper public API (league, rosters, transactions, ADP, actual points) and ESPN Mike Clay 2026 projection guide (preseason projections). Built with recap.py.</p>
+<p class="site-foot" data-lg="foot">Data: Sleeper public API (league, rosters, transactions, ADP, actual points) and ESPN Mike Clay 2026 projection guide (preseason projections). Built with recap.py.</p>
 </div>
-<script>window.__siteStart();</script>
+<script>window.__siteStart().catch(err => console.error(err));</script>
 </body></html>
